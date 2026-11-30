@@ -1,6 +1,6 @@
 # Omarchy Handheld
 
-**Status as of 28 November 2026 (AWST).** The first target is the original ASUS ROG Ally RC71L. The goal is to match Bazzite and CachyOS Handheld for boot and sign-in with handheld controls, Steam launch, suspend and resume of the same game, and deliberate switching to a usable Hyprland desktop. The physical receipts are from a Z1 Extreme. The Z1, Ally X and Xbox Ally each need their own acceptance run. [Feature parity and hardware receipts](feature-parity.md)
+**Status as of 30 November 2026 (AWST).** The first target is the original ASUS ROG Ally RC71L. The goal is to match Bazzite and CachyOS Handheld for boot and sign-in with handheld controls, Steam launch, suspend and resume of the same game, and deliberate switching to a usable Hyprland desktop. The physical receipts are from a Z1 Extreme. The Z1, Ally X and Xbox Ally each need their own acceptance run. [Feature parity and hardware receipts](feature-parity.md)
 
 ## Architecture
 
@@ -14,14 +14,14 @@ The unified baseline, `work/ally-unified-quattro` at `191329fee`, combined upstr
 
 ## Ordered upstream PR stack
 
-The four live PRs were rebased cleanly on 25 November and had zero conflicts or unresolved review threads. The Omarchy PRs share the `upstream/quattro` base `a3bad0b1b`. Land the package before relying on output-aware keyboard behaviour.
+The four open PRs are mergeable and have no unresolved review threads as of 30 November. Maintainer approval is pending for the Omarchy test and translation workflows and for the package build, shadowing and test workflows. Land the package before relying on output-aware keyboard behaviour.
 
 | Order | Slice | Target and status | Review or acceptance gate |
 |---|---|---|---|
 | 1 | Skip ASUS ROG laptop setup on the original RC71L | [omacom/omarchy#18022](https://github.com/omacom/omarchy/pull/18022) · Live · `0a2d371ba` | Hardware predicate and laptop regression coverage in `test/shell.d/hw-rog-ally-test.sh`. |
 | 2 | Steam Big Picture in Trigger | [omacom/omarchy#18432](https://github.com/omacom/omarchy/pull/18432) · Live · `6cc07ca1d` | Steam-installed guard and `uwsm-app -- gtk-launch steam steam://open/bigpicture`. Verify signed-in launch and exit on the Ally. |
 | 3 | Output-aware `wvkbd` | [omacom/omarchy-pkgs#3114](https://github.com/omacom/omarchy-pkgs/pull/3114) · Live · `7aac5cbaf` | Package `0.21-2` with `--output` for x86_64 and aarch64. Complete package CI and signing. |
-| 4 | Offer the touch keyboard on the original RC71L | [omacom/omarchy#18433](https://github.com/omacom/omarchy/pull/18433) · Live · `50fb72050` | Builds on #18022. Greptile quoting thread resolved. Verify the exact keyboard and package pair on eDP with touch and dock hotplug. |
+| 4 | Offer the touch keyboard on the original RC71L | [omacom/omarchy#18433](https://github.com/omacom/omarchy/pull/18433) · Live · `5de2bd3a5` | Builds on #18022. Verify the exact keyboard and package pair on eDP with touch and dock hotplug. |
 | 5 | SDDM touch keyboard | Omarchy · Staged · `work/upstream-sddm-touch-keyboard` at `7eb22923f` | Optional lazy-loaded Qt Virtual Keyboard (+215/−11). Greeter is pixel-identical without `qt6-virtualkeyboard`. Verify physical touch sign-in and the USB keyboard fallback before opening. |
 | 6 | RC71L boot pointer | Omarchy · Staged · `work/upstream-rc71l-pointer` at `b06a07774` | 187 implementation lines atop #18022. Stock InputPlumber, exact `0b05:1abe` match, external-pad guard and opt-out lifecycle. Verify an offline boot and first login on hardware before opening. |
 | 7 | Trusted lock keyboard (K07) | Omarchy · Next | Qualify the lock-owner archive and verify wrong and correct passwords, wake, keyboard access and safe recovery on the actual candidate. |

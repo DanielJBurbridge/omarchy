@@ -1,6 +1,6 @@
 # ROG Ally feature parity
 
-**28 November 2026 (AWST).** Target the original **RC71L** first. The physical unit is a Z1 Extreme. The RC71L Z1, Ally X, Xbox Ally and other handhelds need their own hardware acceptance runs. See the [next RC71L acceptance runs](#next-rc71l-acceptance-runs) and the [handheld roadmap](README.md).
+**30 November 2026 (AWST).** Target the original **RC71L** first. The physical unit is a Z1 Extreme. The RC71L Z1, Ally X, Xbox Ally and other handhelds need their own hardware acceptance runs. See the [next RC71L acceptance runs](#next-rc71l-acceptance-runs) and the [handheld roadmap](README.md).
 
 Parity means a usable handheld on Omarchy: boot, play, suspend and return to a controller-friendly Hyprland desktop. Bazzite and CachyOS Handheld set the reference for the experience. The [prior-art audit](research/parity-gaps-ranked.md) records their implementations and licences. [Bazzite ASUS handhelds](https://docs.bazzite.gg/Handheld_and_HTPC_edition/Handheld_Wiki/ASUS_ROG_Ally/) · [CachyOS Handheld](https://wiki.cachyos.org/installation/installation_handheld/)
 
@@ -11,6 +11,8 @@ Parity means a usable handheld on Omarchy: boot, play, suspend and return to a c
 On 28 November, the physical Z1 Extreme upgraded to the matching `omarchy-dev` and `omarchy-settings-dev` packages at `4.0.0.20261128104348.r9096.handheld.d0942bae-1` and `omarchy-gaming-session 1.0.0-20`. The three archives and the prior `f1d00fa2` package set passed checksum verification. Pacman upgraded all three packages in one transaction after root snapshot 22 was created. The prior runtime and settings packages at `4.0.0.20261127060011.r9090.handheld.f1d00fa2-1` and companion `1.0.0-19` are available for an ordered rollback.
 
 The machine returned to Steam Gaming Mode after a clean session restart. Gamescope started on DRM with the adaptive-sync option. The SteamOS Manager interface exposed Low Power, Balanced, Performance and Custom and reported a 7–20 W battery TDP range with Balanced active at 20 W. The notification relay owned the notifications bus and the battery watcher was running. Controller presses, in-game behaviour and a fresh install are still open. [Gaming Mode parity changes](https://github.com/DanielJBurbridge/omarchy/pull/117)
+
+On 30 November, Daniel reported that the new changes were running well in regular use. The Ally still had the same three package versions installed. The matching unsigned x86_64 archives and `SHA256SUMS` were staged as the draft `handheld-alpha-d0942bae` prerelease on the fork. All three archive checksums and the local `f1d00fa2` rollback checksums passed. The regular-use report leaves the individual hardware acceptance checks below open. [Package build and deployment](../rog-ally-gaming-session.md#package-build-and-deployment)
 
 In an isolated rehearsal, real Pacman upgraded the exact corrected `omarchy-dev` and `omarchy-settings-dev` archives at `4.0.0.20261126104817.r8949.handheld.7d87d9ef-1` together with `omarchy-gaming-session 1.0.0-18`, then downgraded to the prior trio without directory-mode warnings. The guard kept the original installer owner's autologin active through two pre-SDDM applies after the transaction lock cleared, even when queries for stock package names returned the installed providers. The stock control retired generated autologin and preserved administrator overrides. The ordered rollback restored the original owner and session files byte for byte. Managed Desktop registration was exercised with simulated services. Live SDDM, PAM and graphical sessions were outside this rehearsal.
 
@@ -77,14 +79,14 @@ On integration `8c06425db`, an installed RC71L guest passed the CLI, 440 of 442 
 
 ## First release gates
 
-The four live PRs were rebased cleanly on 25 November with zero conflicts or unresolved review threads. The Omarchy PRs are based on Quattro `a3bad0b1b`. The [ordered upstream stack](README.md#ordered-upstream-pr-stack) includes dependencies and the later slices.
+The four open PRs were mergeable on 30 November with no unresolved review threads. Maintainer approval for CI is still pending. The [ordered upstream stack](README.md#ordered-upstream-pr-stack) includes dependencies and the later slices.
 
-| Slice | 25 November head |
+| Slice | Head on 30 November |
 |---|---|
 | RC71L laptop setup exclusion | Live [omarchy#18022](https://github.com/omacom/omarchy/pull/18022) at `0a2d371ba` |
 | Steam Big Picture in Trigger | Live [omarchy#18432](https://github.com/omacom/omarchy/pull/18432) at `6cc07ca1d` |
 | Output-aware `wvkbd 0.21-2` | Live [omarchy-pkgs#3114](https://github.com/omacom/omarchy-pkgs/pull/3114) at `7aac5cbaf` |
-| RC71L desktop touch keyboard | Live [omarchy#18433](https://github.com/omacom/omarchy/pull/18433) at `50fb72050`. Greptile quoting thread resolved. |
+| RC71L desktop touch keyboard | Live [omarchy#18433](https://github.com/omacom/omarchy/pull/18433) at `5de2bd3a5` |
 | Optional SDDM touch keyboard | Staged `work/upstream-sddm-touch-keyboard` at `7eb22923f`, directly on `a3bad0b1b`. Physical verification before opening. |
 | RC71L boot pointer | Staged `work/upstream-rc71l-pointer` at `b06a07774`, on #18022. Physical verification before opening. |
 
